@@ -61,7 +61,7 @@ Le script crée en une fois le formulaire **avec ses conditions d'affichage**, l
 
 - **Réponses → Collecter les adresses e-mail** : *Ne pas collecter* (l'e-mail est une question facultative du formulaire).
 - **Limiter à une réponse** : **désactivé**. Sinon un compte Google devient obligatoire.
-- **Autoriser la modification après envoi** : activé (déjà fait par le script).
+- **Autoriser la modification après envoi** : **désactivé** (les invités ne peuvent pas modifier leur réponse ; en cas de changement, ils écrivent aux mariés, qui corrigent avec le menu 💍 Mariage).
 - Si vous utilisez un compte Google Workspace (professionnel ou scolaire), décochez **« Limiter aux utilisateurs de [organisation] »**. Utilisez de préférence un compte Gmail personnel.
 
 ---
@@ -87,7 +87,7 @@ Une réponse peut concerner **une personne, un couple ou plusieurs membres d'une
 | **E. Musique** | Quelle chanson aimeriez-vous entendre pendant la soirée ? | Réponse courte | | |
 | | Nom de l'artiste | Réponse courte | | |
 | | Un petit message pour les mariés | Paragraphe | | |
-| **Confirmation** | Message personnalisé + lien « Modifier votre réponse » | | | |
+| **Confirmation** | Message de remerciement + « Un changement ? Écrivez-nous » avec les deux adresses e-mail | | | |
 
 La description du formulaire rappelle la date limite : **avant le 10 janvier 2027**.
 
@@ -131,7 +131,7 @@ Le tableur possède un menu **💍 Mariage** (à droite de « Aide »). Il vient
 
 Bon à savoir :
 - La colonne **N° ligne** de l'onglet Invités sert au menu pour retrouver la bonne réponse : ne la supprimez pas.
-- Une modification faite depuis le menu est enregistrée dans le tableur. Si l'invité modifie ensuite lui-même sa réponse avec son lien « Modifier votre réponse », c'est sa nouvelle version qui s'affiche.
+- Les invités ne peuvent pas modifier leur réponse eux-mêmes : quand l'un d'eux signale un changement, corrigez sa ligne avec *💍 Mariage → Modifier l'invité sélectionné*.
 - La première utilisation demande une autorisation Google (*Continuer → votre compte → Paramètres avancés → Accéder… → Tout sélectionner → Continuer*). Chaque personne qui utilise le menu (par exemple Agathe ou Lucas, une fois le tableur partagé) devra l'autoriser une fois de son côté.
 
 ---
@@ -234,4 +234,4 @@ Message type pour WhatsApp, SMS ou e-mail :
 
 1. **Adresse du domaine** : le site affiche « 13 route de Soignolles, 14190 Le Bû-sur-Rouvres » (adresse publiée par les annuaires de lieux de mariage). À vérifier avec le domaine.
 2. **Mention de confidentialité** : elle promet une suppression des données après l'événement. Pensez à la faire, ou modifiez le texte (`CONFIG.privacy`).
-3. **Réponses reçues avant la version 2** : elles n'ont pas de « nombre de personnes » ; le tableau de bord les compte pour 1 personne. Corrigez-les si besoin avec le menu 💍 Mariage → Modifier.
+3. **Base des réponses** : réinitialisée le 15/12/2026 (formulaire et tableur vides).

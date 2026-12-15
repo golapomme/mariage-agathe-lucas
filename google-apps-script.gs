@@ -47,7 +47,7 @@ var TXT = {
     'Vous pouvez répondre pour vous seul(e), pour votre couple ou pour plusieurs membres de votre famille.\n\n' +
     'Merci de nous répondre avant le ' + DATE_LIMITE + '.',
   confirmation: 'Merci, votre réponse a bien été transmise à Agathe & Lucas !\n\n' +
-    'Conservez le lien « Modifier votre réponse » (une capture d’écran suffit) si vous souhaitez la changer plus tard.\n\n' +
+    'Un changement ? Écrivez-nous directement : agathe.tripier@gmail.com ou lucas.davidlebastard@gmail.com.\n\n' +
     'À très bientôt en Normandie !',
   aideA: 'La personne qui répond, puis le nombre de personnes concernées par cette réponse.',
   aideNb: 'Vous compris. Ex. : 2 pour un couple, 4 pour une famille.',
@@ -117,7 +117,7 @@ function creerFormulaire_() {
   form.setTitle('Serez-vous des nôtres ?')
     .setDescription(TXT.description)
     .setCollectEmail(false)
-    .setAllowResponseEdits(true)
+    .setAllowResponseEdits(false)
     .setLimitOneResponsePerUser(false)
     .setProgressBar(true)
     .setShowLinkToRespondAgain(false)
@@ -243,6 +243,13 @@ function mettreAJourTextesHebergement() {
     if (it.getTitle() === 'Votre couchage') it.setHelpText(TXT.aideCouchage);
   });
   Logger.log('Textes mis à jour : ' + TXT.aideC + ' / ' + TXT.aideCouchage);
+}
+
+/** Les invités ne peuvent plus modifier leur réponse après l'envoi. */
+function desactiverModificationReponses() {
+  var form = FormApp.openById(PropertiesService.getScriptProperties().getProperty('FORM_ID'));
+  form.setAllowResponseEdits(false).setConfirmationMessage(TXT.confirmation);
+  Logger.log('Modification après envoi autorisée : ' + form.canEditResponse() + ' | Message : ' + TXT.confirmation);
 }
 
 /* ============ 4. ONGLETS + TABLEAU DE BORD ============ */
