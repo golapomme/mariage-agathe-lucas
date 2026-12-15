@@ -9,7 +9,7 @@
  */
 
 var COUCHAGES_TOTAL = 55;
-var DATE_LIMITE = '10 janvier 2027';
+var DATE_LIMITE = '15 janvier 2027';
 
 // Intitulés des questions (utilisés aussi par les formules du tableur)
 var Q = {
@@ -45,10 +45,12 @@ var TXT = {
   description: 'Agathe & Lucas — samedi 22 et dimanche 23 mai 2027, en Normandie.\n\n' +
     'Quelques instants pour nous aider à organiser ce week-end inoubliable.\n' +
     'Vous pouvez répondre pour vous seul(e), pour votre couple ou pour plusieurs membres de votre famille.\n\n' +
-    'Merci de nous répondre avant le ' + DATE_LIMITE + '.',
+    'Les réponses sont ouvertes jusqu’au ' + DATE_LIMITE + ' inclus.',
   confirmation: 'Merci, votre réponse a bien été transmise à Agathe & Lucas !\n\n' +
     'Un changement ? Écrivez-nous directement : agathe.tripier@gmail.com ou lucas.davidlebastard@gmail.com.\n\n' +
     'À très bientôt en Normandie !',
+  ferme: 'Les réponses sont closes depuis le ' + DATE_LIMITE + ' au soir.\n\n' +
+    'Un oubli ou un changement ? Écrivez-nous : agathe.tripier@gmail.com ou lucas.davidlebastard@gmail.com.',
   aideA: 'La personne qui répond, puis le nombre de personnes concernées par cette réponse.',
   aideNb: 'Vous compris. Ex. : 2 pour un couple, 4 pour une famille.',
   aidePersonnes: 'Facultatif. Ex. : Famille Martin — 2 personnes (Claire et Paul)',
@@ -116,6 +118,7 @@ function creerFormulaire_() {
   var form = FormApp.create('Mariage Agathe & Lucas — Confirmation de présence');
   form.setTitle('Serez-vous des nôtres ?')
     .setDescription(TXT.description)
+    .setCustomClosedFormMessage(TXT.ferme)
     .setCollectEmail(false)
     .setAllowResponseEdits(false)
     .setLimitOneResponsePerUser(false)
@@ -254,6 +257,17 @@ function desactiverModificationReponses() {
 
 /* ============ 4. ONGLETS + TABLEAU DE BORD ============ */
 // Colonne d'une question dans l'onglet Réponses, retrouvée par son intitulé
+/** Date limite : met à jour la description du formulaire, son message de fermeture et le tableau de bord.
+ *  La fermeture automatique elle-même se règle dans Google Forms : Publié → Définir une date de fermeture. */
+function mettreAJourDateLimite() {
+  var props = PropertiesService.getScriptProperties();
+  var form = FormApp.openById(props.getProperty('FORM_ID'));
+  form.setDescription(TXT.description).setCustomClosedFormMessage(TXT.ferme);
+  var db = SpreadsheetApp.openById(form.getDestinationId()).getSheetByName('Tableau de bord');
+  if (db) db.getRange(35, 3).setValue(DATE_LIMITE);
+  Logger.log('Description : ' + form.getDescription() + ' | Fermeture : ' + TXT.ferme);
+}
+
 function col_(title) {
   // INDIRECT : la plage ne se décale pas quand Google Forms insère une nouvelle réponse
   return "INDEX(INDIRECT(\"'" + RESP + "'!A2:AZ2000\"),0,MATCH(\"" + title + "\",'" + RESP + "'!$1:$1,0))";

@@ -627,7 +627,7 @@ const CONFIG = {
   place: "Normandie, France",
   countdownTarget: "2027-05-22T14:30:00+02:00",  // cérémonie religieuse, heure de Paris
   signature: "Agathe & Lucas",
-  rsvpDeadline: "10 janvier 2027",               // date limite de réponse (affichée sur le site)
+  rsvpDeadline: "15 janvier 2027",               // dernier jour de réponse (le formulaire se ferme ensuite)
 
   story: [
     "Huit ans. Huit années de rires, de projets et de souvenirs partagés, de petits riens du quotidien qui, mis bout à bout, ont fini par écrire notre plus belle histoire.",
@@ -706,7 +706,7 @@ const CONFIG = {
     { q: "Recommandations de transport", a: "<p>Prévoyez un moyen de vous rendre de l'église au domaine en fin d'après-midi. Le covoiturage entre invités est une bonne idée : n'hésitez pas à vous organiser entre vous.</p><p>Si vous comptez reprendre la route après la soirée, pensez à désigner un conducteur, ou demandez un couchage au domaine.</p>" },
     { q: "Hébergement", a: "<p>55 couchages collectifs vous sont offerts au domaine, répartis entre L'Atelier, L'Escale et L'Étage. Matelas, couettes et oreillers sont fournis ; pensez à apporter <strong>vos draps (drap housse, drap et taies d'oreiller) et vos serviettes</strong>.</p><p>Indiquez dans le formulaire combien de personnes de votre famille dormiront sur place : la répartition est organisée par les mariés et vous sera confirmée.</p>" },
     { q: "Puis-je répondre pour toute ma famille ?", a: "<p>Oui. Une seule réponse suffit pour vous, votre couple ou plusieurs membres de votre famille : indiquez simplement le nombre de personnes concernées et, si vous le souhaitez, leurs prénoms.</p>" },
-    { q: "Jusqu'à quand puis-je répondre ?", a: "<p>Idéalement <strong>avant le 10 janvier 2027</strong>, pour nous laisser le temps d'organiser les repas et les couchages.</p>" },
+    { q: "Jusqu'à quand puis-je répondre ?", a: "<p>Jusqu'au <strong>15 janvier 2027 inclus</strong>. Le formulaire se ferme ensuite automatiquement : cela nous laisse le temps d'organiser les repas et les couchages.</p>" },
     { q: "Puis-je modifier ma réponse ?", a: "<p>Une fois envoyée, votre réponse ne peut plus être modifiée depuis le formulaire. En cas de changement, écrivez-nous simplement (adresses ci-contre) : nous mettrons votre réponse à jour.</p>" },
     { q: "Le brunch est-il ouvert à tous ?", a: "<p>Oui : que vous ayez dormi au domaine ou non, vous êtes les bienvenus au brunch du dimanche à partir de 10h30.</p>" }
   ],
@@ -746,8 +746,8 @@ const CONFIG = {
     (i ? '<span class="sep" aria-hidden="true"></span>' : "") +
     `<span><span class="day-num" aria-hidden="true">${d.num}</span>${d.day} ${d.date}</span>`).join("");
   if (CONFIG.rsvpDeadline) {
-    $("#heroDeadline").innerHTML = `Merci de nous répondre <strong>avant le ${CONFIG.rsvpDeadline}</strong>`;
-    $("#rsvpDeadline").innerHTML = `Réponse souhaitée <strong>avant le ${CONFIG.rsvpDeadline}</strong>`;
+    $("#heroDeadline").innerHTML = `Merci de nous répondre <strong>au plus tard le ${CONFIG.rsvpDeadline}</strong>`;
+    $("#rsvpDeadline").innerHTML = `Réponses ouvertes <strong>jusqu'au ${CONFIG.rsvpDeadline} inclus</strong>`;
   }
 
   /* ---------- Prénoms animés ---------- */

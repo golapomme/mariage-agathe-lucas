@@ -89,7 +89,7 @@ Une réponse peut concerner **une personne, un couple ou plusieurs membres d'une
 | | Un petit message pour les mariés | Paragraphe | | |
 | **Confirmation** | Message de remerciement + « Un changement ? Écrivez-nous » avec les deux adresses e-mail | | | |
 
-La description du formulaire rappelle la date limite : **avant le 10 janvier 2027**.
+La description du formulaire rappelle la date limite : réponses ouvertes **jusqu'au 15 janvier 2027 inclus**. Le formulaire se ferme automatiquement le 15 janvier 2027 à 23 h 59 (Google Forms → *Publié* → *Définir une date de fermeture ou une limite de réponses*) et affiche alors un message invitant à écrire aux mariés. Pour changer de date : `rsvpDeadline` dans `index.html`, `DATE_LIMITE` dans le script puis exécuter `mettreAJourDateLimite`, et la date de fermeture dans Google Forms.
 
 > **Migration (novembre 2026).** Le formulaire existant a été mis à jour en place par la fonction `migrerVersV2()` : son lien n'a pas changé et les réponses déjà reçues sont conservées. Dans l'onglet `Réponses`, les colonnes des anciennes questions sont simplement **masquées** (ne les supprimez pas).
 
@@ -222,7 +222,7 @@ Achetez par exemple `agathe-et-lucas.fr` (environ 10 € par an chez OVH, Gandi�
 Message type pour WhatsApp, SMS ou e-mail :
 
 > Bonjour ! 💌 Nous nous marions le samedi 22 mai 2027 en Normandie, avec un brunch le dimanche 23. Programme, lieux, hébergement… tout est ici : https://golapomme.github.io/mariage-agathe-lucas/
-> Merci de nous répondre **avant le 10 janvier 2027** — une seule réponse suffit pour votre couple ou votre famille. Agathe & Lucas
+> Merci de nous répondre **au plus tard le 15 janvier 2027** — une seule réponse suffit pour votre couple ou votre famille. Agathe & Lucas
 
 - Pour envoyer directement vers la réponse : ajoutez `#rsvp` à la fin du lien (l'enveloppe ne s'affiche pas dans ce cas).
 - Pour les invités moins à l'aise avec le numérique, un QR code sur le faire-part papier fonctionne très bien : générez-le sur <https://www.qr-code-generator.com> ou dans Chrome (*Partager → Créer un code QR*).
