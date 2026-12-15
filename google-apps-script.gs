@@ -55,10 +55,10 @@ var TXT = {
   aideB: 'I — Samedi 22 mai : cérémonie religieuse à l’église Saint-Samson de Ouistreham à 14h30, puis réception au Domaine du Bû-sur-Rouvres.\n' +
     'II — Dimanche 23 mai : brunch au domaine à 10h30.',
   aideJour: 'Pour les personnes concernées par cette réponse.',
-  aideC: COUCHAGES_TOTAL + ' couchages collectifs gratuits (type auberge) au domaine : L’Atelier, L’Escale et L’Étage.\n' +
-    'Matelas, couettes et oreillers fournis — DRAPS ET SERVIETTES À APPORTER.\n' +
+  aideC: COUCHAGES_TOTAL + ' couchages collectifs offerts (type auberge) au domaine : L’Atelier, L’Escale et L’Étage.\n' +
+    'Matelas, couettes et oreillers fournis — À APPORTER : VOS DRAPS (drap housse, drap, taies d’oreiller) ET VOS SERVIETTES.\n' +
     'La répartition est organisée par les mariés : une demande ne vaut pas attribution définitive.',
-  aideCouchage: 'Rappel : draps et serviettes ne sont pas fournis.',
+  aideCouchage: 'Rappel : pensez à apporter vos draps (drap housse, drap, taies d’oreiller) et vos serviettes.',
   aideNbDormir: 'Une estimation suffit si vous ne savez pas encore.',
   aideRegime: 'Plusieurs réponses possibles. Si vous répondez pour plusieurs personnes, précisez qui est concerné dans « Autre » ou ci-dessous.'
 };
@@ -233,6 +233,16 @@ function migrerVersV2() {
   reconstruireTableauDeBord();
   Logger.log('Questions : ' + form.getItems().map(function (it) { return it.getTitle(); }).join(' | '));
   Logger.log('En-têtes : ' + resp.getRange(1, 1, 1, resp.getLastColumn()).getValues()[0].join(' | '));
+}
+
+/** Met à jour seulement les textes d'aide de l'hébergement (sans toucher au tableur). */
+function mettreAJourTextesHebergement() {
+  var form = FormApp.openById(PropertiesService.getScriptProperties().getProperty('FORM_ID'));
+  form.getItems().forEach(function (it) {
+    if (it.getTitle() === 'C. Hébergement') it.setHelpText(TXT.aideC);
+    if (it.getTitle() === 'Votre couchage') it.setHelpText(TXT.aideCouchage);
+  });
+  Logger.log('Textes mis à jour : ' + TXT.aideC + ' / ' + TXT.aideCouchage);
 }
 
 /* ============ 4. ONGLETS + TABLEAU DE BORD ============ */

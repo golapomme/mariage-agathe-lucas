@@ -165,6 +165,13 @@ p{margin:0 0 1em}
 .mobile-menu a{display:flex;align-items:baseline;gap:1rem;padding:1rem 0;font-family:var(--serif);font-size:2rem;font-weight:300;text-decoration:none}
 .mobile-menu a::before{content:counter(m,decimal-leading-zero);font:500 .7rem var(--sans);letter-spacing:.15em;color:var(--sauge-fonce);width:2rem}
 
+/* Flèche : descendre jusqu'en bas du site (puis remonter) */
+.scroll-arrow{position:fixed;right:clamp(1rem,2.5vw,1.75rem);bottom:max(1.25rem,env(safe-area-inset-bottom));z-index:85;width:52px;height:52px;display:grid;place-items:center;padding:0;border:1px solid var(--sauge-fonce);border-radius:50%;background:var(--ivory);color:var(--sauge-fonce);cursor:pointer;box-shadow:0 10px 24px -12px rgba(47,59,43,.45);transition:background .3s var(--ease),color .3s var(--ease)}
+.scroll-arrow:hover{background:var(--sauge-fonce);color:var(--ivory)}
+.scroll-arrow svg{width:20px;height:20px;transition:transform .5s var(--ease-out)}
+.scroll-arrow.is-up svg{transform:rotate(180deg)}
+.menu-open .scroll-arrow{display:none}
+
 /* Floating RSVP on mobile */
 .float-rsvp{position:fixed;left:1rem;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:80;display:none;transform:translateY(150%);transition:transform .6s var(--ease-out);box-shadow:0 18px 40px -16px rgba(47,59,43,.45)}
 .float-rsvp.is-shown{transform:none}
@@ -398,6 +405,7 @@ p{margin:0 0 1em}
   .spaces-gallery{grid-template-columns:1fr;gap:2rem}
   .playlist__inner{grid-template-columns:1fr;text-align:center;justify-items:center}
   .float-rsvp{display:flex}
+  .scroll-arrow{bottom:calc(max(1rem,env(safe-area-inset-bottom)) + 68px);width:48px;height:48px}
   .nav__cta{display:none}
 }
 @media (max-width: 560px){
@@ -526,9 +534,9 @@ p{margin:0 0 1em}
       <p class="lede" style="margin-top:1.2rem">Pour profiter de la soirée sans penser à la route, le domaine propose des couchages collectifs, dans l'esprit d'une auberge.</p>
       <div class="stay__lists">
         <div><h3>Fourni</h3><ul><li>Matelas</li><li>Couettes</li><li>Oreillers</li></ul></div>
-        <div><h3>À apporter</h3><ul><li>Draps</li><li>Serviettes</li></ul></div>
+        <div><h3>À apporter</h3><ul><li>Drap housse</li><li>Drap</li><li>Taies d'oreiller</li><li>Serviettes</li></ul></div>
       </div>
-      <p class="note"><strong>Les couchages sont gratuits et leur répartition est organisée par les mariés.</strong> Indiquez simplement dans le formulaire combien de personnes de votre famille dormiront sur place. Le nombre de places étant limité, une demande ne vaut pas attribution définitive : nous reviendrons vers vous pour confirmer.</p>
+      <p class="note"><strong>Les couchages sont offerts, et leur répartition est organisée par les mariés.</strong> Indiquez simplement dans le formulaire combien de personnes de votre famille dormiront sur place. Le nombre de places étant limité, une demande ne vaut pas attribution définitive : nous reviendrons vers vous pour confirmer.</p>
       <a href="#rsvp" class="btn">Demander un couchage</a>
     </div>
   </div>
@@ -589,6 +597,9 @@ p{margin:0 0 1em}
 </footer>
 
 <a href="#rsvp" class="btn float-rsvp" id="floatRsvp">Confirmer ma présence</a>
+<button class="scroll-arrow" id="scrollArrow" type="button" aria-label="Descendre jusqu'en bas du site" title="Descendre jusqu'en bas du site">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15"/><path d="M5.5 12.5 12 19l6.5-6.5"/></svg>
+</button>
 
 <noscript><p style="padding:2rem;text-align:center;background:#fff">Ce site nécessite JavaScript pour afficher le programme et le formulaire. Vous pouvez nous écrire à agathe.tripier@gmail.com ou lucas.davidlebastard@gmail.com.</p></noscript>
 
@@ -657,9 +668,9 @@ const CONFIG = {
       items: [
         { time: "14h30", title: "Cérémonie religieuse", text: "Église Saint-Samson", address: "2 place Albert-Lemarignier, 14150 Ouistreham", map: "Église Saint-Samson, 2 place Albert-Lemarignier, 14150 Ouistreham" },
         { time: "Ensuite", soft: true, title: "Départ vers le domaine", text: "Direction le Domaine du Bû-sur-Rouvres.", map: "Domaine du Bû-sur-Rouvres, 13 route de Soignolles, 14190 Le Bû-sur-Rouvres" },
-        { time: "À l'arrivée", soft: true, title: "Rafraîchissements", text: "De quoi se désaltérer en arrivant au domaine." },
-        { time: "18h – 18h30", title: "Cocktail apéritif", text: "Au domaine." },
-        { time: "20h – 20h30", title: "Entrée en salle et installation à table", text: "" },
+        { time: "À votre arrivée", soft: true, title: "Accueil au domaine", text: "De quoi vous rafraîchir, et mise à disposition des chambres." },
+        { time: "À partir de 18h", title: "Cocktail dînatoire", text: "Il fera office d'entrée." },
+        { time: "20h – 20h30", title: "Le dîner", text: "Entrée en salle et installation à table." },
         { time: "23h30", title: "Pièce montée", text: "" },
         { time: "Puis", soft: true, title: "Soirée dansante", text: "" }
       ]
@@ -693,7 +704,7 @@ const CONFIG = {
   faq: [
     { q: "Accès aux lieux", a: "<p>Deux lieux à retenir : l'église Saint-Samson de Ouistreham pour la cérémonie du samedi à 14h30, puis le Domaine du Bû-sur-Rouvres pour la réception du samedi soir et le brunch du dimanche. Les itinéraires Google Maps et Waze se trouvent dans la section « Les lieux ».</p>" },
     { q: "Recommandations de transport", a: "<p>Prévoyez un moyen de vous rendre de l'église au domaine en fin d'après-midi. Le covoiturage entre invités est une bonne idée : n'hésitez pas à vous organiser entre vous.</p><p>Si vous comptez reprendre la route après la soirée, pensez à désigner un conducteur, ou demandez un couchage au domaine.</p>" },
-    { q: "Hébergement", a: "<p>55 couchages collectifs gratuits sont disponibles au domaine, répartis entre L'Atelier, L'Escale et L'Étage. Matelas, couettes et oreillers sont fournis ; pensez à apporter <strong>draps et serviettes</strong>.</p><p>Indiquez dans le formulaire combien de personnes de votre famille dormiront sur place : la répartition est organisée par les mariés et vous sera confirmée.</p>" },
+    { q: "Hébergement", a: "<p>55 couchages collectifs vous sont offerts au domaine, répartis entre L'Atelier, L'Escale et L'Étage. Matelas, couettes et oreillers sont fournis ; pensez à apporter <strong>vos draps (drap housse, drap et taies d'oreiller) et vos serviettes</strong>.</p><p>Indiquez dans le formulaire combien de personnes de votre famille dormiront sur place : la répartition est organisée par les mariés et vous sera confirmée.</p>" },
     { q: "Puis-je répondre pour toute ma famille ?", a: "<p>Oui. Une seule réponse suffit pour vous, votre couple ou plusieurs membres de votre famille : indiquez simplement le nombre de personnes concernées et, si vous le souhaitez, leurs prénoms.</p>" },
     { q: "Jusqu'à quand puis-je répondre ?", a: "<p>Idéalement <strong>avant le 10 janvier 2027</strong>, pour nous laisser le temps d'organiser les repas et les couchages.</p>" },
     { q: "Puis-je modifier ma réponse ?", a: "<p>Oui. Après l'envoi, un lien « Modifier votre réponse » s'affiche : conservez-le (une capture d'écran suffit). Si vous l'avez perdu, écrivez-nous et nous mettrons votre réponse à jour.</p>" },
@@ -959,6 +970,23 @@ const CONFIG = {
     new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; upd(); }, { threshold: .15 }).observe($("#accueil"));
     new IntersectionObserver(([e]) => { rsvpVisible = e.isIntersecting; upd(); }, { threshold: 0 }).observe($("#rsvp"));
   }
+
+  /* ---------- Flèche : en bas du site, puis retour en haut ---------- */
+  const arrow = $("#scrollArrow");
+  const nearBottom = () => window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 160;
+  const majFleche = () => {
+    const up = nearBottom();
+    arrow.classList.toggle("is-up", up);
+    const lbl = up ? "Revenir en haut du site" : "Descendre jusqu'en bas du site";
+    arrow.setAttribute("aria-label", lbl); arrow.title = lbl;
+  };
+  arrow.addEventListener("click", () => {
+    const top = arrow.classList.contains("is-up") ? 0 : document.documentElement.scrollHeight;
+    window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+  });
+  window.addEventListener("scroll", majFleche, { passive: true });
+  window.addEventListener("resize", majFleche);
+  majFleche();
 
   /* ---------- Démarrage + enveloppe facultative ---------- */
   const start = () => requestAnimationFrame(() => document.body.classList.add("is-ready"));
