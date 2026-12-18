@@ -285,7 +285,7 @@ function construireOnglets_(book, form) {
   book.setSpreadsheetLocale('en_US');
   SpreadsheetApp.flush();
   PropertiesService.getScriptProperties().setProperty('SHEET_ID', book.getId());
-  var has = col_(Q.prenom) + '<>""';
+  var has = col_(Q.samedi) + '<>""';   // une réponse compte si le samedi est renseigné (écarte les envois automatiques incomplets)
   var hasN = '(' + has + ')';
   var pers = 'IF(' + col_(Q.nbPersonnes) + '="",1,' + col_(Q.nbPersonnes) + ')';                // personnes par réponse (1 si vide)
   var loger = 'IF(' + col_(Q.nbDormir) + '="",' + pers + ',' + col_(Q.nbDormir) + ')';          // personnes à loger
@@ -347,7 +347,7 @@ function construireOnglets_(book, form) {
   function sp(expr) { return '=SUMPRODUCT(ARRAYFORMULA(' + expr + '))'; }
 
   section_(db, 5, 'Vue d’ensemble');
-  kpi(6, 'Nombre de réponses (couples, familles…)', '=COUNTIF(' + col_(Q.prenom) + ',"?*")', 'Une réponse peut concerner plusieurs personnes');
+  kpi(6, 'Nombre de réponses (couples, familles…)', '=COUNTIF(' + col_(Q.samedi) + ',"?*")', 'Une réponse peut concerner plusieurs personnes');
   kpi(7, 'Nombre total de personnes concernées', sp(hasN + '*' + pers), 'Somme des « nombre de personnes »');
   kpi(8, 'Réponses avec au moins un « Je ne sais pas encore »',
     sp(hasN + '*((' + [Q.samedi, Q.dimanche, Q.dormir].map(function (q) { return eq_(q, INCERTAIN); }).join('+') + ')>0)'), 'Familles à relancer');

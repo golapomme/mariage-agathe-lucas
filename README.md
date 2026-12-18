@@ -114,6 +114,7 @@ Toutes les réponses arrivent automatiquement dans l'onglet **`Réponses`**. N'y
 - Les formules retrouvent chaque question **par son intitulé** : vous pouvez réordonner le formulaire sans rien casser. Si vous **renommez** une question, mettez à jour l'objet `Q` du script puis lancez `reconstruireTableauDeBord`.
 - La colonne « Espace attribué » de l'onglet Couchages est saisie à la main à côté d'une liste qui se trie automatiquement : si une réponse arrive ou change, l'ordre des lignes peut bouger. Pour les attributions définitives, copiez la liste (*Coller spécial → valeurs uniquement*) dans un nouvel onglet.
 - Si un invité répond deux fois par erreur, supprimez le doublon dans **Google Forms → Réponses → Individuelle** (corbeille). Le tableur s'aligne.
+- **Réponses incomplètes ignorées** : le tableau de bord et les onglets ne comptent qu'une réponse dont la question du **samedi** est renseignée. Cela écarte les envois automatiques incomplets (comme les deux « Trial User » du 17/12/2026, supprimés le 18/12). Une réponse ajoutée avec le menu 💍 Mariage doit donc avoir le samedi rempli pour apparaître.
 - Notifications : dans Forms → *Réponses* → ⋮ → **Recevoir des notifications par e-mail pour les nouvelles réponses**.
 - Partagez le tableur avec l'autre marié via **Partager** → rôle *Éditeur*. Ne le rendez jamais public.
 
